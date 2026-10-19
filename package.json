@@ -1,0 +1,28 @@
+{
+  "name": "mr2-hall-reservation",
+  "version": "1.0.0",
+  "description": "MR2 미래창조홀 대강당 예약 및 방송실 지원 신청 시스템",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kisuchoi89-cell/Yedapapa.git"
+  },
+  "license": "UNLICENSED",
+  "bugs": {
+    "url": "https://github.com/kisuchoi89-cell/Yedapapa/issues"
+  },
+  "homepage": "https://github.com/kisuchoi89-cell/Yedapapa#readme",
+  "dependencies": {
+    "better-sqlite3": "^13.0.3",
+    "express": "^4.22.3"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "private": true
+}

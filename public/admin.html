@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>관리자 · MR2 미래창조홀 예약</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand"><span class="onair">ADMIN</span><span class="name">MR2 미래창조홀 관리자</span></a>
+      <nav class="tabs">
+        <a class="tab-btn" href="/" style="text-decoration: none">사용자 화면</a>
+        <button class="tab-btn" id="logout" style="display: none">로그아웃</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="card" id="login-card" style="max-width: 420px; margin: 40px auto">
+      <h2>관리자 로그인</h2>
+      <form id="login-form">
+        <div class="field">
+          <label for="a-pw">관리자 비밀번호</label>
+          <input type="password" id="a-pw" autocomplete="current-password" required />
+        </div>
+        <button class="btn btn-primary" style="width: 100%">로그인</button>
+      </form>
+    </div>
+
+    <div id="admin-area" style="display: none">
+      <div class="grid grid-4" style="margin-bottom: 20px" id="stats"></div>
+      <div class="card">
+        <h2>예약 관리</h2>
+        <div class="toolbar">
+          <div class="field">
+            <label for="q-status">상태</label>
+            <select id="q-status">
+              <option value="">전체</option>
+              <option value="pending" selected>승인대기</option>
+              <option value="approved">승인</option>
+              <option value="rejected">반려</option>
+              <option value="cancelled">취소</option>
+            </select>
+          </div>
+          <div class="field"><label for="q-from">시작일</label><input type="date" id="q-from" /></div>
+          <div class="field"><label for="q-to">종료일</label><input type="date" id="q-to" /></div>
+          <button class="btn btn-primary" id="q-search">조회</button>
+          <button class="btn btn-outline" id="q-csv">CSV 다운로드</button>
+        </div>
+        <div class="table-wrap">
+          <table class="simple admin-table">
+            <thead>
+              <tr><th>번호</th><th>상태</th><th>일시</th><th>제목</th><th>소속/담당자</th><th>방송 지원</th><th>처리</th></tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-back" id="modal"><div class="modal" id="modal-body"></div></div>
+  <div class="toast" id="toast"></div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

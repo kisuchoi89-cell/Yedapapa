@@ -1,0 +1,77 @@
+# MR2 미래창조홀 예약 시스템
+
+MR2 미래창조홀 대강당 예약과 방송실 지원 신청을 위한 Node.js 웹 애플리케이션입니다.
+
+## 주요 기능
+
+| 화면 | 내용 |
+| --- | --- |
+| 홈 · 안내 | 시설 소개, 안내사항, 예약 관련 안내, 예약 절차, 문의처 |
+| 예약하기 | 월간 달력(일자별 예약 건수), 시간대별 타임라인, 실시간 중복 확인, 방송실 지원 신청서 |
+| 예약조회 | 연락처 + 비밀번호로 본인 예약 조회 및 취소 |
+| 관리자 (`/admin.html`) | 승인/반려/취소, 관리자 메모, 상태·기간 필터, CSV 다운로드 |
+
+### 방송실 지원 신청서 항목
+- 회의/행사 제목, 일자, 시작/종료 시간, 예상 참석 인원
+- 담당자 정보: 소속(부서), 성명, 연락처, 이메일
+- 필요사항: 무선/유선 마이크 수량, 진행 방식(오프라인/온라인/병행), 녹화 필요, 빔프로젝터·화면 송출, 기타 문의사항
+- 조회/취소용 비밀번호 (scrypt 해시로 저장)
+
+### 시간대 중복 방지
+시간은 자정 기준 분(정수)으로 저장하고 `[시작, 종료)` 반열린 구간으로 비교합니다.
+`기존.시작 < 신규.종료 AND 기존.종료 > 신규.시작` 이면 겹침이며, 10:00~12:00 다음에 12:00~13:00 처럼 맞닿는 예약은 허용됩니다.
+승인대기(pending)·승인(approved) 상태가 시간을 점유하고, 반려·취소된 예약은 시간을 비웁니다.
+
+1. **화면**: 날짜/시간 선택 시 `/api/availability`로 즉시 겹침 여부와 충돌 예약을 표시
+2. **서버**: 겹침 조회와 삽입을 하나의 `BEGIN IMMEDIATE` 트랜잭션으로 처리해 동시 신청 경쟁을 차단 (409 응답)
+3. **DB**: SQLite `BEFORE INSERT/UPDATE` 트리거가 겹치는 행을 최종 거부 (관리자가 취소 건을 되살릴 때도 재검사)
+
+## 실행
+
+```bash
+npm install
+ADMIN_PASSWORD=원하는비밀번호 npm start    # http://localhost:3000
+npm test                                  # 중복 체크·검증 테스트
+```
+
+Node.js 18 이상. 데이터는 `data/reservations.db`(SQLite)에 저장됩니다.
+
+## 환경변수
+
+| 변수 | 기본값 | 설명 |
+| --- | --- | --- |
+| `PORT` | 3000 | 서버 포트 |
+| `ADMIN_PASSWORD` | admin1234 | 관리자 비밀번호 (**운영 시 반드시 변경**) |
+| `DB_PATH` | data/reservations.db | SQLite 파일 경로 |
+| `OPEN_HOUR` / `CLOSE_HOUR` | 8 / 22 | 운영 시간 |
+| `SLOT_MINUTES` | 30 | 예약 단위(분) |
+| `MIN_LEAD_DAYS` / `MAX_AHEAD_DAYS` | 1 / 90 | 최소 n일 전 ~ 최대 n일 후까지 신청 |
+| `MAX_MIC_WIRELESS` / `MAX_MIC_WIRED` | 8 / 6 | 마이크 최대 수량 |
+| `CAPACITY` | 300 | 수용 인원 |
+
+안내 문구·문의처(내선 번호)는 `public/index.html`에서 수정하세요.
+
+## API
+
+| Method | Path | 설명 |
+| --- | --- | --- |
+| GET | `/api/config` | 운영 설정 |
+| GET | `/api/reservations?month=YYYY-MM` 또는 `?date=YYYY-MM-DD` | 공개 예약 현황 (담당자명 마스킹) |
+| GET | `/api/availability?date=&start=HH:MM&end=HH:MM` | 중복 확인 |
+| POST | `/api/reservations` | 예약 신청 (중복 시 409) |
+| POST | `/api/reservations/lookup` | `{phone, password}` 본인 예약 조회 |
+| POST | `/api/reservations/:id/cancel` | `{password}` 예약 취소 |
+| GET/PATCH | `/api/admin/reservations[/:id]` | 관리자 목록/상태 변경 (`x-admin-password` 헤더) |
+| GET | `/api/admin/export.csv` | 엑셀용 CSV |
+
+## 구조
+
+```
+server.js            서버 진입점
+src/app.js           Express 라우트, 검증, 중복 체크 트랜잭션
+src/db.js            SQLite 스키마 + 중복 방지 트리거
+src/time.js          시간 변환·겹침 판정
+src/config.js        운영 정책
+public/              프론트엔드 (index.html, admin.html, css, js)
+test/                node:test 테스트
+```
