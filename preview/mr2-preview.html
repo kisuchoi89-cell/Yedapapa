@@ -1,0 +1,1172 @@
+<title>MR2 미래창조홀 예약</title>
+<style>
+:root {
+  --navy: #0d1b2a;
+  --navy-2: #1b263b;
+  --blue: #1f6feb;
+  --blue-dark: #1757c2;
+  --accent: #e63946;
+  --bg: #f4f6fa;
+  --card: #ffffff;
+  --line: #dfe3ea;
+  --text: #1c2430;
+  --muted: #6b7686;
+  --ok: #2a9d5b;
+  --warn: #e9a23b;
+  --radius: 12px;
+  --shadow: 0 2px 12px rgba(13, 27, 42, 0.08);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+a { color: var(--blue); }
+button, input, select, textarea { font: inherit; }
+
+/* ---------- Header / Nav ---------- */
+.site-header {
+  background: var(--navy);
+  color: #fff;
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 50;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+.header-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  gap: 16px;
+}
+.brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 800; }
+.brand .onair {
+  font-size: 11px;
+  letter-spacing: 1px;
+  background: var(--accent);
+  padding: 2px 8px;
+  border-radius: 4px;
+  animation: blink 2s infinite;
+}
+.brand .name { font-size: 18px; }
+@keyframes blink { 50% { opacity: 0.55; } }
+
+.tabs { display: flex; gap: 4px; }
+.tab-btn {
+  background: none;
+  border: 0;
+  color: #c7d0dd;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.tab-btn:hover { color: #fff; background: var(--navy-2); }
+.tab-btn.active { color: #fff; background: var(--blue); }
+
+/* ---------- Layout ---------- */
+main { max-width: 1180px; margin: 0 auto; padding: 24px 16px 64px; }
+.panel { display: none; }
+.panel.active { display: block; animation: fade 0.25s ease; }
+@keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; } }
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+.card h2 { margin: 0 0 16px; font-size: 20px; display: flex; align-items: center; gap: 8px; }
+.card h2::before { content: ''; width: 4px; height: 20px; background: var(--blue); border-radius: 2px; }
+.card h3 { margin: 20px 0 8px; font-size: 16px; }
+
+/* ---------- Hero ---------- */
+.hero {
+  background: linear-gradient(120deg, rgba(13, 27, 42, 0.95), rgba(31, 111, 235, 0.85)),
+    repeating-linear-gradient(90deg, transparent 0 40px, rgba(255, 255, 255, 0.03) 40px 41px);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 48px 40px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: 'MR2';
+  position: absolute;
+  right: -10px;
+  bottom: -40px;
+  font-size: 180px;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.06);
+  line-height: 1;
+}
+.hero small { color: #9fc2ff; font-weight: 700; letter-spacing: 2px; }
+.hero h1 { margin: 8px 0 12px; font-size: 34px; }
+.hero p { margin: 0 0 24px; color: #dbe6f7; max-width: 620px; }
+.hero .cta { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 20px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.btn-primary { background: var(--blue); color: #fff; }
+.btn-primary:hover { background: var(--blue-dark); }
+.btn-light { background: #fff; color: var(--navy); }
+.btn-ghost { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, 0.5); }
+.btn-outline { background: #fff; color: var(--text); border: 1px solid var(--line); }
+.btn-danger { background: var(--accent); color: #fff; }
+.btn-sm { padding: 6px 12px; font-size: 13px; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ---------- Info grid ---------- */
+.grid { display: grid; gap: 16px; }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.spec {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  text-align: center;
+}
+.spec .icon { font-size: 28px; }
+.spec b { display: block; font-size: 18px; margin-top: 4px; }
+.spec span { color: var(--muted); font-size: 13px; }
+
+.notice-list { list-style: none; margin: 0; padding: 0; }
+.notice-list li { padding: 12px 0 12px 28px; border-bottom: 1px dashed var(--line); position: relative; }
+.notice-list li:last-child { border-bottom: 0; }
+.notice-list li::before { content: '✔'; position: absolute; left: 4px; color: var(--blue); font-weight: 700; }
+.notice-list li.warn::before { content: '!'; color: var(--accent); left: 9px; }
+
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; counter-reset: step; }
+.step {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  position: relative;
+  counter-increment: step;
+}
+.step::before {
+  content: 'STEP ' counter(step);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--blue);
+}
+.step b { display: block; margin: 4px 0; }
+.step p { margin: 0; color: var(--muted); font-size: 14px; }
+
+table.simple { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.simple th, table.simple td { border-bottom: 1px solid var(--line); padding: 10px 8px; text-align: left; vertical-align: top; }
+table.simple th { background: #f7f9fc; color: var(--muted); font-weight: 600; white-space: nowrap; }
+
+/* ---------- Reservation layout ---------- */
+.reserve-layout { display: grid; grid-template-columns: 420px 1fr; gap: 20px; align-items: start; }
+.reserve-layout > * { min-width: 0; }
+
+.cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.cal-head b { font-size: 18px; }
+.cal-nav { background: #f0f3f8; border: 0; width: 34px; height: 34px; border-radius: 8px; cursor: pointer; font-size: 16px; }
+.cal-nav:hover { background: #e2e8f2; }
+.calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.calendar .dow { text-align: center; font-size: 12px; font-weight: 700; color: var(--muted); padding: 4px 0; }
+.calendar .dow:first-child { color: var(--accent); }
+.calendar .dow:last-child { color: var(--blue); }
+.day {
+  aspect-ratio: 1 / 1;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: #f7f9fc;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 14px;
+  position: relative;
+  padding: 0;
+  color: inherit;
+}
+.day:hover:not(:disabled) { border-color: var(--blue); }
+.day.empty { background: transparent; cursor: default; }
+.day.sun { color: var(--accent); }
+.day.sat { color: var(--blue); }
+.day.today { border-color: var(--navy); }
+.day.selected { background: var(--blue); color: #fff; }
+.day:disabled { color: #b8c0cc; cursor: not-allowed; background: #fafbfd; }
+.day .cnt {
+  font-size: 10px;
+  font-weight: 700;
+  margin-top: 2px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--warn);
+  color: #fff;
+}
+.day.selected .cnt { background: #fff; color: var(--blue); }
+.legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 12px; flex-wrap: wrap; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: middle; }
+
+/* Timeline */
+.timeline { margin-top: 8px; }
+.tl-row { display: grid; grid-template-columns: 52px 1fr; align-items: stretch; min-height: 26px; }
+.tl-row .t { font-size: 11px; color: var(--muted); padding-top: 2px; }
+.tl-row .slot {
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+  font-size: 12px;
+  padding: 2px 8px;
+}
+.tl-row.half .slot { border-top-style: dashed; }
+.tl-row .slot.free:hover { background: #eaf2ff; }
+.tl-row .slot.busy { background: #fde8ea; color: #9b1c27; cursor: not-allowed; border-left: 3px solid var(--accent); }
+.tl-row .slot.busy.pending { background: #fff4e0; color: #8a5a00; border-left-color: var(--warn); }
+.tl-row .slot.pick { background: #d6e6ff; border-left: 3px solid var(--blue); }
+.tl-hint { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+
+/* Form */
+.form-section { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 16px; }
+.form-section:first-of-type { border-top: 0; margin-top: 0; padding-top: 0; }
+.form-section > h3 { margin: 0 0 12px; font-size: 15px; color: var(--navy); }
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.field label, .field .label { font-size: 13px; font-weight: 700; color: #3a4556; }
+.field label .req, .field .label .req { color: var(--accent); margin-left: 2px; }
+.field input[type='text'], .field input[type='tel'], .field input[type='email'], .field input[type='password'],
+.field input[type='number'], .field input[type='date'], .field select, .field textarea {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #fff;
+  width: 100%;
+}
+.field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid rgba(31, 111, 235, 0.25); border-color: var(--blue); }
+.field textarea { min-height: 90px; resize: vertical; }
+.field .help { font-size: 12px; color: var(--muted); }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip input { display: none; }
+.chip span {
+  display: inline-block;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  background: #fff;
+}
+.chip input:checked + span { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+.stepper { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; width: fit-content; }
+.stepper button { border: 0; background: #f0f3f8; width: 36px; height: 40px; cursor: pointer; font-size: 18px; }
+.stepper input { border: 0 !important; width: 56px !important; text-align: center; border-radius: 0 !important; }
+
+.avail {
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 14px;
+  margin-bottom: 14px;
+  display: none;
+}
+.avail.show { display: block; }
+.avail.ok { background: #e6f6ec; color: #1d6b3e; }
+.avail.no { background: #fde8ea; color: #9b1c27; }
+.agree { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; margin: 8px 0 16px; }
+
+.badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 12px; }
+.badge.pending { background: #fff4e0; color: #8a5a00; }
+.badge.approved { background: #e6f6ec; color: #1d6b3e; }
+.badge.rejected { background: #eceff3; color: #5a6575; }
+.badge.cancelled { background: #eceff3; color: #5a6575; text-decoration: line-through; }
+
+.empty-msg { color: var(--muted); text-align: center; padding: 24px 0; }
+
+/* Day list */
+.day-list { list-style: none; padding: 0; margin: 0; }
+.day-list li { display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.day-list li:last-child { border-bottom: 0; }
+.day-list .time { font-weight: 700; white-space: nowrap; }
+
+/* Modal / toast */
+.modal-back {
+  position: fixed;
+  inset: 0;
+  background: rgba(13, 27, 42, 0.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 16px;
+}
+.modal-back.show { display: flex; }
+.modal { background: #fff; border-radius: var(--radius); max-width: 520px; width: 100%; padding: 28px; max-height: 90vh; overflow: auto; }
+.modal h3 { margin-top: 0; }
+.modal .actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(120px);
+  background: var(--navy);
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 8px;
+  transition: transform 0.25s, visibility 0.25s;
+  visibility: hidden;
+  z-index: 200;
+  max-width: calc(100% - 32px);
+}
+.toast.show { transform: translateX(-50%) translateY(0); visibility: visible; }
+.toast.error { background: var(--accent); }
+
+.result-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 12px; }
+.result-card .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.result-card dl { display: grid; grid-template-columns: 110px 1fr; gap: 4px 12px; margin: 0; font-size: 14px; }
+.result-card dt { color: var(--muted); }
+.result-card dd { margin: 0; }
+
+footer.site-footer { background: var(--navy); color: #8d99ab; font-size: 13px; padding: 28px 16px; text-align: center; }
+footer.site-footer a { color: #c7d0dd; }
+
+/* Admin */
+.toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: end; margin-bottom: 16px; }
+.toolbar .field { margin: 0; }
+.table-wrap { overflow-x: auto; }
+.admin-table td .actions { display: flex; gap: 4px; flex-wrap: wrap; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .reserve-layout { grid-template-columns: 1fr; }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .steps { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .header-inner { height: auto; flex-direction: column; padding: 10px 16px; gap: 6px; }
+  .tab-btn { padding: 8px 10px; font-size: 14px; }
+  .hero { padding: 32px 20px; }
+  .hero h1 { font-size: 26px; }
+  .grid-3, .grid-2, .row, .row-3 { grid-template-columns: 1fr; }
+  .card { padding: 18px; }
+}
+
+:root { color-scheme: light; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--navy); }
+.preview-bar { background: #fff4e0; color: #8a5a00; font-size: 13px; text-align: center; padding: 8px 16px; }
+
+</style>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#home" class="brand" data-tab="home">
+        <span class="onair">ON AIR</span>
+        <span class="name">MR2 미래창조홀</span>
+      </a>
+      <nav class="tabs">
+        <button class="tab-btn active" data-tab="home">홈 · 안내</button>
+        <button class="tab-btn" data-tab="reserve">예약하기</button>
+        <button class="tab-btn" data-tab="lookup">예약조회</button>
+      </nav>
+    </div>
+  </header>
+  <div class="preview-bar">미리보기 버전입니다. 신청 내용은 이 기기에만 저장되며 실제 예약으로 접수되지 않습니다. [예시] 일정은 샘플입니다.</div>
+
+  <main>
+    <!-- ================= 홈 ================= -->
+    <section id="panel-home" class="panel active">
+      <div class="hero">
+        <small>MR2 FUTURE CREATION HALL</small>
+        <h1>MR2 미래창조홀 대강당 예약</h1>
+        <p>
+          회의·세미나·행사·온라인 송출까지. 방송실의 음향/영상/녹화 지원과 함께
+          대강당을 편리하게 예약하세요. 실시간으로 예약 현황을 확인하고 방송실 지원을 함께 신청할 수 있습니다.
+        </p>
+        <div class="cta">
+          <button class="btn btn-light" data-tab="reserve">📅 지금 예약하기</button>
+          <button class="btn btn-ghost" data-tab="lookup">내 예약 조회</button>
+        </div>
+      </div>
+
+      <div class="grid grid-4" style="margin-bottom: 20px">
+        <div class="spec"><div class="icon">🏛️</div><b id="spec-capacity">300석</b><span>수용 인원</span></div>
+        <div class="spec"><div class="icon">🎙️</div><b id="spec-mic">무선 8 · 유선 6</b><span>마이크 보유</span></div>
+        <div class="spec"><div class="icon">📡</div><b>온라인 송출</b><span>Zoom · YouTube 라이브</span></div>
+        <div class="spec"><div class="icon">🎬</div><b>녹화 지원</b><span>FHD 녹화 · 파일 제공</span></div>
+      </div>
+
+      <div class="card">
+        <h2>시설 소개</h2>
+        <p>
+          MR2 미래창조홀은 대규모 회의, 교육, 세미나, 시상식 등 다양한 행사를 진행할 수 있는 다목적 대강당입니다.
+          대형 LED 스크린과 빔프로젝터, 전문 음향 시스템을 갖추고 있으며, 방송실에서 마이크·영상·온라인 송출·녹화를 지원합니다.
+        </p>
+        <table class="simple">
+          <tr><th>위치</th><td>MR2 건물 미래창조홀 (대강당)</td></tr>
+          <tr><th>운영 시간</th><td id="info-hours">평일·주말 08:00 ~ 22:00 (30분 단위 예약)</td></tr>
+          <tr><th>주요 장비</th><td>LED 메인 스크린, 빔프로젝터, 무선/유선 마이크, 연단, 방송용 카메라, 송출 장비</td></tr>
+          <tr><th>방송실 지원</th><td>음향 오퍼레이팅, 화면 송출, 온라인(Zoom/YouTube) 중계, 행사 녹화</td></tr>
+        </table>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h2>안내사항</h2>
+          <ul class="notice-list">
+            <li>예약 신청 후 <b>관리자 승인</b>이 완료되어야 예약이 확정됩니다.</li>
+            <li>행사 시작 <b>30분 전</b>까지 방송실 담당자와 장비 리허설을 진행해 주세요.</li>
+            <li>발표 자료(PPT·영상)는 행사 전날까지 방송실로 전달해 주시면 원활한 진행이 가능합니다.</li>
+            <li>강당 내 음식물 반입은 금지되며, 음료는 뚜껑이 있는 용기만 허용됩니다.</li>
+            <li class="warn">사용 후 원상복구 및 쓰레기 정리를 부탁드립니다.</li>
+            <li class="warn">무단 장비 이동·배선 변경은 금지됩니다. 필요 시 방송실에 요청해 주세요.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>예약 관련 안내</h2>
+          <ul class="notice-list">
+            <li id="info-lead">예약은 사용일 기준 <b>최소 1일 전</b>부터 최대 90일 이내까지 신청할 수 있습니다.</li>
+            <li>동일 시간대에는 <b>하나의 예약만</b> 가능하며, 승인대기 중인 시간도 예약이 불가합니다.</li>
+            <li>세팅·리허설·철수 시간을 <b>포함하여</b> 시작/종료 시간을 신청해 주세요.</li>
+            <li>예약 시 입력한 <b>연락처와 비밀번호</b>로 예약 조회 및 취소가 가능합니다.</li>
+            <li>예약 변경은 취소 후 재신청해 주세요. 승인 후 취소는 방송실에도 알려주세요.</li>
+            <li class="warn">기관 공식 행사가 우선 배정될 수 있으며, 이 경우 사전에 연락드립니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>예약 절차</h2>
+        <div class="steps">
+          <div class="step"><b>일정 확인</b><p>달력에서 원하는 날짜를 선택하고 비어 있는 시간을 확인합니다.</p></div>
+          <div class="step"><b>지원 신청서 작성</b><p>행사 정보, 담당자, 마이크·송출·녹화 등 필요사항을 기재합니다.</p></div>
+          <div class="step"><b>관리자 승인</b><p>방송실·시설 담당자가 검토 후 승인합니다. (승인대기 → 승인)</p></div>
+          <div class="step"><b>행사 진행</b><p>당일 리허설 후 방송실 지원과 함께 행사를 진행합니다.</p></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>문의</h2>
+        <table class="simple">
+          <tr><th>방송실</th><td>내선 0000 · 행사 당일 방송실 직접 방문</td></tr>
+          <tr><th>시설 관리</th><td>내선 0000</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= 예약하기 ================= -->
+    <section id="panel-reserve" class="panel">
+      <div class="reserve-layout">
+        <div>
+          <div class="card">
+            <h2>예약 현황</h2>
+            <div class="cal-head">
+              <button class="cal-nav" id="cal-prev" aria-label="이전 달">‹</button>
+              <b id="cal-title"></b>
+              <button class="cal-nav" id="cal-next" aria-label="다음 달">›</button>
+            </div>
+            <div class="calendar" id="calendar"></div>
+            <div class="legend">
+              <span><i style="background: var(--blue)"></i>선택한 날짜</span>
+              <span><i style="background: var(--warn)"></i>예약 건수</span>
+              <span><i style="background: #e3e7ee"></i>예약 불가일</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 id="day-title">시간대별 현황</h2>
+            <ul class="day-list" id="day-list"></ul>
+            <div class="timeline" id="timeline"></div>
+            <p class="tl-hint">빈 칸을 클릭하면 시작 시간, 한 번 더 클릭하면 종료 시간이 선택됩니다.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>방송실 지원 신청서</h2>
+          <form id="reserve-form" novalidate>
+            <div class="form-section">
+              <h3>① 행사 정보</h3>
+              <div class="field">
+                <label for="f-title">회의/행사 제목<span class="req">*</span></label>
+                <input type="text" id="f-title" name="title" maxlength="100" placeholder="예) 2026 하반기 전사 워크숍" required />
+              </div>
+              <div class="row-3">
+                <div class="field">
+                  <label for="f-date">일자<span class="req">*</span></label>
+                  <input type="date" id="f-date" name="date" required />
+                </div>
+                <div class="field">
+                  <label for="f-start">시작 시간<span class="req">*</span></label>
+                  <select id="f-start" name="start" required></select>
+                </div>
+                <div class="field">
+                  <label for="f-end">종료 시간<span class="req">*</span></label>
+                  <select id="f-end" name="end" required></select>
+                </div>
+              </div>
+              <div id="avail" class="avail"></div>
+              <div class="field">
+                <label for="f-attendees">예상 참석 인원</label>
+                <input type="number" id="f-attendees" name="attendees" min="1" placeholder="명" />
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3>② 담당자 정보</h3>
+              <div class="row">
+                <div class="field">
+                  <label for="f-dept">소속(부서)<span class="req">*</span></label>
+                  <input type="text" id="f-dept" name="department" maxlength="60" required />
+                </div>
+                <div class="field">
+                  <label for="f-name">담당자 성명<span class="req">*</span></label>
+                  <input type="text" id="f-name" name="managerName" maxlength="30" required />
+                </div>
+              </div>
+              <div class="row">
+                <div class="field">
+                  <label for="f-phone">연락처<span class="req">*</span></label>
+                  <input type="tel" id="f-phone" name="managerPhone" placeholder="010-0000-0000" required />
+                </div>
+                <div class="field">
+                  <label for="f-email">이메일</label>
+                  <input type="email" id="f-email" name="managerEmail" placeholder="name@example.com" />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3>③ 방송실 지원 필요사항</h3>
+              <div class="row">
+                <div class="field">
+                  <span class="label">무선 마이크 수량</span>
+                  <div class="stepper" data-for="f-micw">
+                    <button type="button" data-d="-1">−</button>
+                    <input type="number" id="f-micw" name="micWireless" value="0" min="0" />
+                    <button type="button" data-d="1">+</button>
+                  </div>
+                  <span class="help" id="help-micw"></span>
+                </div>
+                <div class="field">
+                  <span class="label">유선 마이크 수량</span>
+                  <div class="stepper" data-for="f-micr">
+                    <button type="button" data-d="-1">−</button>
+                    <input type="number" id="f-micr" name="micWired" value="0" min="0" />
+                    <button type="button" data-d="1">+</button>
+                  </div>
+                  <span class="help" id="help-micr"></span>
+                </div>
+              </div>
+              <div class="field">
+                <span class="label">진행 방식<span class="req">*</span></span>
+                <div class="chips">
+                  <label class="chip"><input type="radio" name="mode" value="offline" checked /><span>오프라인</span></label>
+                  <label class="chip"><input type="radio" name="mode" value="online" /><span>온라인</span></label>
+                  <label class="chip"><input type="radio" name="mode" value="hybrid" /><span>온·오프라인 병행</span></label>
+                </div>
+              </div>
+              <div class="field">
+                <span class="label">추가 지원</span>
+                <div class="chips">
+                  <label class="chip"><input type="checkbox" name="recording" /><span>🎬 녹화 필요</span></label>
+                  <label class="chip"><input type="checkbox" name="projector" /><span>📽️ 빔프로젝터/화면 송출</span></label>
+                </div>
+              </div>
+              <div class="field">
+                <label for="f-notes">기타 문의사항</label>
+                <textarea id="f-notes" name="notes" maxlength="1000" placeholder="예) 발표자 노트북 연결(HDMI), 배경음악 재생, YouTube 송출 링크 필요 등"></textarea>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3>④ 조회/취소용 비밀번호</h3>
+              <div class="row">
+                <div class="field">
+                  <label for="f-pw">비밀번호<span class="req">*</span></label>
+                  <input type="password" id="f-pw" name="password" minlength="4" autocomplete="new-password" required />
+                  <span class="help">4자 이상. 예약 조회·취소 시 사용됩니다.</span>
+                </div>
+                <div class="field">
+                  <label for="f-pw2">비밀번호 확인<span class="req">*</span></label>
+                  <input type="password" id="f-pw2" autocomplete="new-password" required />
+                </div>
+              </div>
+              <label class="agree"><input type="checkbox" id="f-agree" /> 예약 및 방송실 지원을 위한 개인정보(성명·연락처·이메일) 수집·이용에 동의합니다.</label>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%" id="submit-btn">예약 신청하기</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 예약조회 ================= -->
+    <section id="panel-lookup" class="panel">
+      <div class="card" style="max-width: 760px; margin: 0 auto 20px">
+        <h2>내 예약 조회 · 취소</h2>
+        <form id="lookup-form" class="row" novalidate>
+          <div class="field">
+            <label for="l-phone">연락처</label>
+            <input type="tel" id="l-phone" placeholder="010-0000-0000" required />
+          </div>
+          <div class="field">
+            <label for="l-pw">비밀번호</label>
+            <input type="password" id="l-pw" required />
+          </div>
+          <button class="btn btn-primary" type="submit" style="grid-column: 1 / -1">조회하기</button>
+        </form>
+      </div>
+      <div style="max-width: 760px; margin: 0 auto" id="lookup-result"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    MR2 미래창조홀 예약 시스템 · 방송실 지원 신청 
+  </footer>
+
+  <div class="modal-back" id="modal">
+    <div class="modal" id="modal-body"></div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  
+<script>
+/* 공통 유틸 (사용자 페이지·관리자 페이지 공용) */
+const $ = (sel, el = document) => el.querySelector(sel);
+const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+async function api(url, { method = 'GET', body, headers = {} } = {}) {
+  const res = await fetch(url, {
+    method,
+    headers: { ...(body ? { 'Content-Type': 'application/json' } : {}), ...headers },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const err = new Error(data.error || `요청 실패 (${res.status})`);
+    err.status = res.status;
+    err.data = data;
+    throw err;
+  }
+  return data;
+}
+
+let toastTimer;
+function toast(msg, isError = false) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.toggle('error', isError);
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+function openModal(html) {
+  $('#modal-body').innerHTML = html;
+  $('#modal').classList.add('show');
+}
+function closeModal() {
+  $('#modal').classList.remove('show');
+}
+document.addEventListener('click', (e) => {
+  if (e.target.id === 'modal' || e.target.closest('[data-close]')) closeModal();
+});
+
+const pad = (n) => String(n).padStart(2, '0');
+const ymd = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const toMin = (hhmm) => Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5));
+const toHHMM = (m) => `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
+const WEEK = ['일', '월', '화', '수', '목', '금', '토'];
+function fmtDate(s) {
+  const d = new Date(`${s}T00:00:00`);
+  return `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())} (${WEEK[d.getDay()]})`;
+}
+function formatPhone(s) {
+  const d = String(s || '').replace(/\D/g, '');
+  if (d.length === 11) return `${d.slice(0, 3)}-${d.slice(3, 7)}-${d.slice(7)}`;
+  if (d.length === 10) return d.startsWith('02') ? `${d.slice(0, 2)}-${d.slice(2, 6)}-${d.slice(6)}` : `${d.slice(0, 3)}-${d.slice(3, 6)}-${d.slice(6)}`;
+  if (d.length === 9) return `${d.slice(0, 2)}-${d.slice(2, 5)}-${d.slice(5)}`;
+  return s;
+}
+const badge = (r) => `<span class="badge ${esc(r.status)}">${esc(r.statusLabel)}</span>`;
+
+/** 예약 상세 정의 목록 (조회·관리자 화면 공용) */
+function detailList(r) {
+  const mics = [r.micWireless ? `무선 ${r.micWireless}개` : '', r.micWired ? `유선 ${r.micWired}개` : ''].filter(Boolean).join(', ') || '없음';
+  const extra = [r.recording ? '녹화' : '', r.projector ? '빔프로젝터/화면송출' : ''].filter(Boolean).join(', ') || '없음';
+  return `<dl>
+    <dt>일시</dt><dd>${fmtDate(r.date)} ${esc(r.start)} ~ ${esc(r.end)}</dd>
+    <dt>소속 / 담당자</dt><dd>${esc(r.department)} / ${esc(r.manager)}</dd>
+    <dt>연락처</dt><dd>${esc(formatPhone(r.phone))}${r.email ? ` · ${esc(r.email)}` : ''}</dd>
+    <dt>참석 인원</dt><dd>${r.attendees ? `${esc(r.attendees)}명` : '-'}</dd>
+    <dt>마이크</dt><dd>${esc(mics)}</dd>
+    <dt>진행 방식</dt><dd>${esc(r.modeLabel)}</dd>
+    <dt>추가 지원</dt><dd>${esc(extra)}</dd>
+    <dt>기타 문의</dt><dd style="white-space: pre-wrap">${esc(r.notes || '-')}</dd>
+    ${r.adminMemo ? `<dt>관리자 메모</dt><dd style="white-space: pre-wrap">${esc(r.adminMemo)}</dd>` : ''}
+    <dt>신청일시</dt><dd>${esc(r.createdAt)}</dd>
+  </dl>`;
+}
+
+/* 미리보기 전용: 서버 대신 브라우저 안에서 API를 흉내 낸다. 데이터는 이 기기에만 저장된다. */
+(function () {
+  const CFG = { open: 8 * 60, close: 22 * 60, slot: 30, lead: 1, ahead: 90, micW: 8, micR: 6, cap: 300 };
+  const MODES = { offline: '오프라인', online: '온라인', hybrid: '온·오프라인 병행' };
+  const STATUS = { pending: '승인대기', approved: '승인', rejected: '반려', cancelled: '취소' };
+  const KEY = 'mr2-preview-v1';
+  const plus = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return ymd(d); };
+  const now = () => { const d = new Date(); return `${ymd(d)} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`; };
+
+  function seed() {
+    const ex = (id, day, s, e, title, dept, name, status) => ({
+      id, title: `[예시] ${title}`, date: plus(day), s, e, department: dept, manager: name, phone: '01000000000',
+      email: '', attendees: 120, micWireless: 2, micWired: 1, mode: 'hybrid', recording: true, projector: true,
+      notes: '', adminMemo: null, status, password: '0000', createdAt: now(),
+    });
+    return [
+      ex(1, 2, 600, 720, '신입사원 오리엔테이션', '인사팀', '김민수', 'approved'),
+      ex(2, 2, 840, 960, '분기 실적 보고회', '경영기획팀', '이서연', 'pending'),
+      ex(3, 5, 540, 1080, '기술 세미나', '연구소', '박지훈', 'approved'),
+      ex(4, 9, 780, 900, '안전교육', '총무팀', '최유진', 'approved'),
+    ];
+  }
+  let mem = null;
+  function load() {
+    if (mem) return mem;
+    try { mem = JSON.parse(localStorage.getItem(KEY)); } catch { mem = null; }
+    if (!Array.isArray(mem)) mem = seed();
+    return mem;
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch { /* 저장 불가 시 메모리만 사용 */ } }
+
+  const mask = (n) => (n.length <= 1 ? n : n[0] + '*'.repeat(n.length - 2) + (n.length > 2 ? n.slice(-1) : '*'));
+  const pub = (r) => ({ id: r.id, title: r.title, date: r.date, start: toHHMM(r.s), end: toHHMM(r.e), department: r.department,
+    manager: mask(r.manager), status: r.status, statusLabel: STATUS[r.status] });
+  const priv = (r) => ({ ...pub(r), manager: r.manager, phone: r.phone, email: r.email, attendees: r.attendees,
+    micWireless: r.micWireless, micWired: r.micWired, mode: r.mode, modeLabel: MODES[r.mode], recording: r.recording,
+    projector: r.projector, notes: r.notes, adminMemo: r.adminMemo, createdAt: r.createdAt });
+  const active = (r) => r.status === 'pending' || r.status === 'approved';
+  const conflicts = (date, s, e) => load().filter((r) => active(r) && r.date === date && r.s < e && r.e > s).sort((a, b) => a.s - b.s);
+  const fail = (status, error, extra = {}) => { const err = new Error(error); err.status = status; err.data = { error, ...extra }; throw err; };
+  const digits = (s) => String(s || '').replace(/\D/g, '');
+
+  window.api = async function (url, { method = 'GET', body } = {}) {
+    await new Promise((r) => setTimeout(r, 60));
+    const u = new URL(url, 'https://x');
+    const q = Object.fromEntries(u.searchParams);
+    const p = u.pathname;
+    if (p === '/api/config') {
+      return { venueName: 'MR2 미래창조홀', open: toHHMM(CFG.open), close: toHHMM(CFG.close), slotMinutes: CFG.slot,
+        minDate: plus(CFG.lead), maxDate: plus(CFG.ahead), maxMicWireless: CFG.micW, maxMicWired: CFG.micR, capacity: CFG.cap, modes: MODES };
+    }
+    if (p === '/api/reservations' && method === 'GET') {
+      const rows = load().filter(active).filter((r) => (q.date ? r.date === q.date : r.date.startsWith(q.month)));
+      return rows.sort((a, b) => (a.date + pad(a.s)).localeCompare(b.date + pad(b.s))).map(pub);
+    }
+    if (p === '/api/availability') {
+      const c = conflicts(q.date, toMin(q.start), toMin(q.end)).map(pub);
+      return { available: c.length === 0, conflicts: c };
+    }
+    if (p === '/api/reservations' && method === 'POST') {
+      const s = toMin(body.start); const e = toMin(body.end);
+      if (!body.title.trim()) fail(400, '회의/행사 제목을 입력해 주세요.');
+      if (body.date < plus(CFG.lead) || body.date > plus(CFG.ahead)) fail(400, '신청 가능한 일자가 아닙니다.');
+      if (s >= e) fail(400, '종료 시간은 시작 시간보다 늦어야 합니다.');
+      const d = digits(body.managerPhone);
+      if (d.length < 9 || d.length > 11) fail(400, '담당자 연락처를 정확히 입력해 주세요.');
+      if (String(body.password).length < 4) fail(400, '조회/취소용 비밀번호를 4자 이상 입력해 주세요.');
+      const c = conflicts(body.date, s, e);
+      if (c.length) fail(409, '선택한 시간대에 이미 예약이 있습니다. 다른 시간을 선택해 주세요.', { conflicts: c.map(pub) });
+      const rows = load();
+      const r = { id: Math.max(0, ...rows.map((x) => x.id)) + 1, title: body.title.trim(), date: body.date, s, e,
+        department: body.department.trim(), manager: body.managerName.trim(), phone: d, email: body.managerEmail.trim(),
+        attendees: body.attendees ? Number(body.attendees) : null, micWireless: body.micWireless, micWired: body.micWired,
+        mode: body.mode, recording: !!body.recording, projector: !!body.projector, notes: body.notes.trim() || null,
+        adminMemo: null, status: 'pending', password: String(body.password), createdAt: now() };
+      rows.push(r); save();
+      return priv(r);
+    }
+    if (p === '/api/reservations/lookup') {
+      const d = digits(body.phone);
+      return load().filter((r) => r.phone === d && r.password === body.password).map(priv);
+    }
+    const m = /^\/api\/reservations\/(\d+)\/cancel$/.exec(p);
+    if (m) {
+      const r = load().find((x) => x.id === Number(m[1]));
+      if (!r || r.password !== body.password) fail(403, '예약 정보 또는 비밀번호가 일치하지 않습니다.');
+      if (!active(r)) fail(400, '이미 처리가 끝난 예약입니다.');
+      r.status = 'cancelled'; save();
+      return priv(r);
+    }
+    fail(404, '요청한 API가 없습니다.');
+  };
+})();
+
+/* 사용자 페이지: 탭 · 달력 · 시간대 현황 · 신청서 · 예약조회 */
+const state = {
+  cfg: null,
+  month: null,        // 달력에 표시 중인 달의 1일 (Date)
+  monthData: [],      // 해당 월의 공개 예약 목록
+  selected: null,     // 선택 날짜 YYYY-MM-DD
+  dayData: [],
+  pickAnchor: null,   // 타임라인에서 첫 클릭한 슬롯(분)
+};
+
+// ---------- 탭 ----------
+function showTab(name) {
+  $$('.panel').forEach((p) => p.classList.toggle('active', p.id === `panel-${name}`));
+  $$('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === name));
+  if (location.hash !== `#${name}`) history.replaceState(null, '', `#${name}`);
+  window.scrollTo({ top: 0 });
+}
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-tab]');
+  if (t) { e.preventDefault(); showTab(t.dataset.tab); }
+});
+
+// ---------- 초기화 ----------
+async function init() {
+  state.cfg = await api('/api/config');
+  const c = state.cfg;
+  $('#spec-capacity').textContent = `${c.capacity}석`;
+  $('#spec-mic').textContent = `무선 ${c.maxMicWireless} · 유선 ${c.maxMicWired}`;
+  $('#info-hours').textContent = `평일·주말 ${c.open} ~ ${c.close} (${c.slotMinutes}분 단위 예약)`;
+  $('#help-micw').textContent = `최대 ${c.maxMicWireless}개`;
+  $('#help-micr').textContent = `최대 ${c.maxMicWired}개`;
+  $('#f-micw').max = c.maxMicWireless;
+  $('#f-micr').max = c.maxMicWired;
+  $('#f-attendees').max = c.capacity;
+  $('#f-date').min = c.minDate;
+  $('#f-date').max = c.maxDate;
+  fillTimeSelects();
+
+  const first = new Date(`${c.minDate}T00:00:00`);
+  state.month = new Date(first.getFullYear(), first.getMonth(), 1);
+  await loadMonth();
+  await selectDate(c.minDate);
+
+  const hash = location.hash.slice(1);
+  if (['home', 'reserve', 'lookup'].includes(hash)) showTab(hash);
+}
+
+function fillTimeSelects() {
+  const { open, close, slotMinutes } = state.cfg;
+  const o = toMin(open);
+  const c = toMin(close);
+  const startOpts = [];
+  const endOpts = [];
+  for (let m = o; m < c; m += slotMinutes) startOpts.push(`<option value="${toHHMM(m)}">${toHHMM(m)}</option>`);
+  for (let m = o + slotMinutes; m <= c; m += slotMinutes) endOpts.push(`<option value="${toHHMM(m)}">${toHHMM(m)}</option>`);
+  $('#f-start').innerHTML = `<option value="">선택</option>${startOpts.join('')}`;
+  $('#f-end').innerHTML = `<option value="">선택</option>${endOpts.join('')}`;
+}
+
+// ---------- 달력 ----------
+async function loadMonth() {
+  const m = state.month;
+  state.monthData = await api(`/api/reservations?month=${m.getFullYear()}-${pad(m.getMonth() + 1)}`);
+  renderCalendar();
+}
+
+function renderCalendar() {
+  const m = state.month;
+  const { minDate, maxDate } = state.cfg;
+  $('#cal-title').textContent = `${m.getFullYear()}년 ${m.getMonth() + 1}월`;
+
+  const counts = {};
+  state.monthData.forEach((r) => { counts[r.date] = (counts[r.date] || 0) + 1; });
+
+  const today = ymd(new Date());
+  const firstDow = m.getDay();
+  const days = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
+  const cells = WEEK.map((w) => `<div class="dow">${w}</div>`);
+  for (let i = 0; i < firstDow; i++) cells.push('<div class="day empty"></div>');
+  for (let d = 1; d <= days; d++) {
+    const date = `${m.getFullYear()}-${pad(m.getMonth() + 1)}-${pad(d)}`;
+    const dow = (firstDow + d - 1) % 7;
+    const cls = ['day', dow === 0 ? 'sun' : '', dow === 6 ? 'sat' : '', date === today ? 'today' : '', date === state.selected ? 'selected' : ''];
+    const disabled = date < minDate || date > maxDate;
+    cells.push(`<button type="button" class="${cls.join(' ')}" data-date="${date}" ${disabled ? 'disabled' : ''}>
+      ${d}${counts[date] ? `<span class="cnt">${counts[date]}건</span>` : ''}</button>`);
+  }
+  $('#calendar').innerHTML = cells.join('');
+
+  const prevLast = new Date(m.getFullYear(), m.getMonth(), 0);
+  const nextFirst = new Date(m.getFullYear(), m.getMonth() + 1, 1);
+  $('#cal-prev').disabled = ymd(prevLast) < minDate;
+  $('#cal-next').disabled = ymd(nextFirst) > maxDate;
+}
+
+$('#calendar').addEventListener('click', (e) => {
+  const b = e.target.closest('.day[data-date]');
+  if (b && !b.disabled) selectDate(b.dataset.date);
+});
+$('#cal-prev').addEventListener('click', () => { state.month.setMonth(state.month.getMonth() - 1); loadMonth(); });
+$('#cal-next').addEventListener('click', () => { state.month.setMonth(state.month.getMonth() + 1); loadMonth(); });
+
+// ---------- 날짜 선택 / 타임라인 ----------
+async function selectDate(date, { keepTimes = false } = {}) {
+  state.selected = date;
+  state.pickAnchor = null;
+  $('#f-date').value = date;
+  const d = new Date(`${date}T00:00:00`);
+  if (d.getFullYear() !== state.month.getFullYear() || d.getMonth() !== state.month.getMonth()) {
+    state.month = new Date(d.getFullYear(), d.getMonth(), 1);
+    await loadMonth();
+  } else {
+    renderCalendar();
+  }
+  state.dayData = await api(`/api/reservations?date=${date}`);
+  if (!keepTimes) { $('#f-start').value = ''; $('#f-end').value = ''; }
+  renderDay();
+  checkAvailability();
+}
+
+function renderDay() {
+  $('#day-title').textContent = `${fmtDate(state.selected)} 현황`;
+  $('#day-list').innerHTML = state.dayData.length
+    ? state.dayData.map((r) => `<li><span><span class="time">${r.start}~${r.end}</span> ${esc(r.title)}
+        <small style="color: var(--muted)">(${esc(r.department)})</small></span>${badge(r)}</li>`).join('')
+    : '<li class="empty-msg" style="display:block">예약이 없습니다. 원하는 시간을 자유롭게 선택하세요.</li>';
+  renderTimeline();
+}
+
+function renderTimeline() {
+  const { open, close, slotMinutes } = state.cfg;
+  const s = $('#f-start').value ? toMin($('#f-start').value) : null;
+  const e = $('#f-end').value ? toMin($('#f-end').value) : null;
+  const rows = [];
+  for (let m = toMin(open); m < toMin(close); m += slotMinutes) {
+    const r = state.dayData.find((x) => toMin(x.start) <= m && toMin(x.end) > m);
+    const isPick = s !== null && e !== null && m >= s && m < e;
+    const isAnchor = state.pickAnchor === m;
+    let cls = 'slot free';
+    let label = '';
+    if (r) {
+      cls = `slot busy ${r.status}`;
+      if (toMin(r.start) === m) label = `${esc(r.title)} · ${r.statusLabel}`;
+    } else if (isPick || isAnchor) {
+      cls = 'slot pick';
+      if (m === s || isAnchor) label = '선택한 시간';
+    }
+    rows.push(`<div class="tl-row ${m % 60 ? 'half' : ''}">
+      <div class="t">${m % 60 ? '' : toHHMM(m)}</div>
+      <div class="${cls}" data-min="${m}">${label}</div></div>`);
+  }
+  $('#timeline').innerHTML = rows.join('');
+}
+
+function rangeIsFree(start, end) {
+  return !state.dayData.some((r) => toMin(r.start) < end && toMin(r.end) > start);
+}
+
+$('#timeline').addEventListener('click', (e) => {
+  const el = e.target.closest('.slot');
+  if (!el || el.classList.contains('busy')) return;
+  const m = Number(el.dataset.min);
+  const step = state.cfg.slotMinutes;
+  if (state.pickAnchor === null) {
+    state.pickAnchor = m;
+    $('#f-start').value = toHHMM(m);
+    $('#f-end').value = toHHMM(m + step);
+  } else {
+    const a = Math.min(state.pickAnchor, m);
+    const b = Math.max(state.pickAnchor, m) + step;
+    if (!rangeIsFree(a, b)) {
+      toast('선택한 구간 사이에 다른 예약이 있습니다.', true);
+      state.pickAnchor = m;
+      $('#f-start').value = toHHMM(m);
+      $('#f-end').value = toHHMM(m + step);
+    } else {
+      $('#f-start').value = toHHMM(a);
+      $('#f-end').value = toHHMM(b);
+      state.pickAnchor = null;
+    }
+  }
+  renderTimeline();
+  checkAvailability();
+});
+
+// ---------- 중복 확인 ----------
+let availSeq = 0;
+async function checkAvailability() {
+  const box = $('#avail');
+  const date = $('#f-date').value;
+  const start = $('#f-start').value;
+  const end = $('#f-end').value;
+  box.className = 'avail';
+  if (!date || !start || !end) return;
+  if (start >= end) {
+    box.className = 'avail show no';
+    box.textContent = '종료 시간은 시작 시간보다 늦어야 합니다.';
+    return;
+  }
+  const seq = ++availSeq;
+  try {
+    const r = await api(`/api/availability?date=${date}&start=${start}&end=${end}`);
+    if (seq !== availSeq) return;
+    if (r.available) {
+      box.className = 'avail show ok';
+      box.textContent = `✔ ${fmtDate(date)} ${start} ~ ${end} 예약 가능합니다.`;
+    } else {
+      box.className = 'avail show no';
+      box.innerHTML = `✖ 선택한 시간이 기존 예약과 겹칩니다: ${r.conflicts
+        .map((c) => `<b>${c.start}~${c.end}</b> ${esc(c.title)}`).join(', ')}`;
+    }
+  } catch (err) {
+    box.className = 'avail show no';
+    box.textContent = err.message;
+  }
+}
+
+$('#f-date').addEventListener('change', (e) => {
+  const v = e.target.value;
+  if (v && v >= state.cfg.minDate && v <= state.cfg.maxDate) selectDate(v, { keepTimes: true });
+  else if (v) toast(`${state.cfg.minDate} ~ ${state.cfg.maxDate} 사이의 날짜를 선택해 주세요.`, true);
+});
+['#f-start', '#f-end'].forEach((id) => $(id).addEventListener('change', () => {
+  state.pickAnchor = null;
+  if (id === '#f-start' && $('#f-start').value && (!$('#f-end').value || $('#f-end').value <= $('#f-start').value)) {
+    $('#f-end').value = toHHMM(toMin($('#f-start').value) + state.cfg.slotMinutes);
+  }
+  renderTimeline();
+  checkAvailability();
+}));
+
+// 마이크 수량 스테퍼
+$$('.stepper').forEach((st) => {
+  const input = $(`#${st.dataset.for}`);
+  st.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-d]');
+    if (!b) return;
+    const v = Math.min(Number(input.max), Math.max(0, (Number(input.value) || 0) + Number(b.dataset.d)));
+    input.value = v;
+  });
+});
+$('#f-phone').addEventListener('blur', (e) => { e.target.value = formatPhone(e.target.value); });
+$('#l-phone').addEventListener('blur', (e) => { e.target.value = formatPhone(e.target.value); });
+
+// ---------- 신청서 제출 ----------
+$('#reserve-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target;
+  const required = [['#f-title', '회의/행사 제목'], ['#f-date', '일자'], ['#f-start', '시작 시간'], ['#f-end', '종료 시간'],
+    ['#f-dept', '소속(부서)'], ['#f-name', '담당자 성명'], ['#f-phone', '연락처'], ['#f-pw', '비밀번호']];
+  for (const [id, label] of required) {
+    if (!$(id).value.trim()) { toast(`${label}을(를) 입력해 주세요.`, true); $(id).focus(); return; }
+  }
+  if ($('#f-pw').value !== $('#f-pw2').value) { toast('비밀번호 확인이 일치하지 않습니다.', true); $('#f-pw2').focus(); return; }
+  if (!$('#f-agree').checked) { toast('개인정보 수집·이용에 동의해 주세요.', true); return; }
+
+  const body = {
+    title: f.title.value,
+    date: f.date.value,
+    start: f.start.value,
+    end: f.end.value,
+    attendees: f.attendees.value,
+    department: f.department.value,
+    managerName: f.managerName.value,
+    managerPhone: f.managerPhone.value,
+    managerEmail: f.managerEmail.value,
+    micWireless: Number(f.micWireless.value) || 0,
+    micWired: Number(f.micWired.value) || 0,
+    mode: f.mode.value,
+    recording: f.recording.checked,
+    projector: f.projector.checked,
+    notes: f.notes.value,
+    password: f.password.value,
+  };
+
+  const btn = $('#submit-btn');
+  btn.disabled = true;
+  try {
+    const r = await api('/api/reservations', { method: 'POST', body });
+    openModal(`<h3>✅ 예약 신청이 접수되었습니다</h3>
+      <p>관리자 승인 후 예약이 확정됩니다. 신청 번호 <b>#${r.id}</b></p>
+      <div class="result-card"><div class="top"><b>${esc(r.title)}</b>${badge(r)}</div>${detailList(r)}</div>
+      <p class="help" style="font-size: 13px; color: var(--muted)">예약조회 탭에서 연락처와 비밀번호로 조회·취소할 수 있습니다.</p>
+      <div class="actions"><button class="btn btn-primary" data-close>확인</button></div>`);
+    const date = body.date;
+    f.reset();
+    $('#f-micw').value = 0;
+    $('#f-micr').value = 0;
+    await selectDate(date);
+  } catch (err) {
+    toast(err.message, true);
+    if (err.status === 409) { state.dayData = await api(`/api/reservations?date=${body.date}`); renderDay(); checkAvailability(); }
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+// ---------- 예약 조회 / 취소 ----------
+let lastLookup = null;
+async function doLookup() {
+  const out = $('#lookup-result');
+  try {
+    const list = await api('/api/reservations/lookup', { method: 'POST', body: lastLookup });
+    out.innerHTML = list.length
+      ? list.map((r) => `<div class="card result-card">
+          <div class="top"><b>#${r.id} ${esc(r.title)}</b>${badge(r)}</div>
+          ${detailList(r)}
+          ${['pending', 'approved'].includes(r.status)
+            ? `<div style="text-align:right; margin-top: 12px"><button class="btn btn-danger btn-sm" data-cancel="${r.id}">예약 취소</button></div>` : ''}
+        </div>`).join('')
+      : '<div class="card empty-msg">일치하는 예약이 없습니다. 연락처와 비밀번호를 확인해 주세요.</div>';
+  } catch (err) {
+    toast(err.message, true);
+  }
+}
+$('#lookup-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  lastLookup = { phone: $('#l-phone').value, password: $('#l-pw').value };
+  if (!lastLookup.phone || !lastLookup.password) return toast('연락처와 비밀번호를 입력해 주세요.', true);
+  doLookup();
+});
+$('#lookup-result').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-cancel]');
+  if (!b) return;
+  openModal(`<h3>예약을 취소하시겠습니까?</h3><p>취소한 예약은 되돌릴 수 없습니다.</p>
+    <div class="actions"><button class="btn btn-outline" data-close>닫기</button>
+    <button class="btn btn-danger" id="confirm-cancel" data-id="${b.dataset.cancel}">취소하기</button></div>`);
+});
+document.addEventListener('click', async (e) => {
+  if (e.target.id !== 'confirm-cancel') return;
+  try {
+    await api(`/api/reservations/${e.target.dataset.id}/cancel`, { method: 'POST', body: { password: lastLookup.password } });
+    closeModal();
+    toast('예약이 취소되었습니다.');
+    doLookup();
+    if (state.selected) selectDate(state.selected);
+  } catch (err) {
+    toast(err.message, true);
+  }
+});
+
+init().catch((err) => toast(`초기화 실패: ${err.message}`, true));
+
+</script>
