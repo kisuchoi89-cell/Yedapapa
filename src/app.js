@@ -4,7 +4,7 @@ const path = require('path');
 const crypto = require('crypto');
 const express = require('express');
 const defaultConfig = require('./config');
-const { openDatabase } = require('./db');
+const { openDatabase, transaction } = require('./db');
 const { toMinutes, toHHMM, isValidDate, todayPlus } = require('./time');
 
 const MODES = { offline: '오프라인', online: '온라인', hybrid: '온·오프라인 병행' };
@@ -101,14 +101,14 @@ function createApp(options = {}) {
   };
 
   // 중복 검사 + 삽입을 하나의 IMMEDIATE 트랜잭션으로 묶어 동시 요청 간 경쟁 상태를 막는다.
-  const createTx = db.transaction((row) => {
+  const createTx = transaction(db, (row) => {
     const conflicts = q.conflicts.all(row.event_date, row.end_min, row.start_min, -1);
     if (conflicts.length) return { conflicts };
     const info = q.insert.run(row);
     return { id: Number(info.lastInsertRowid) };
   });
 
-  const statusTx = db.transaction((id, status, memo) => {
+  const statusTx = transaction(db, (id, status, memo) => {
     const r = q.byId.get(id);
     if (!r) return { notFound: true };
     if (ACTIVE.includes(status) && !ACTIVE.includes(r.status)) {
@@ -239,7 +239,7 @@ function createApp(options = {}) {
     if (errors.length) return res.status(400).json({ error: errors[0], errors });
     let result;
     try {
-      result = createTx.immediate(row);
+      result = createTx(row);
     } catch (e) {
       if (String(e.message).includes('TIME_SLOT_CONFLICT')) result = { conflicts: q.conflicts.all(row.event_date, row.end_min, row.start_min, -1) };
       else throw e;
@@ -296,7 +296,7 @@ function createApp(options = {}) {
     const memo = req.body?.adminMemo == null ? null : str(req.body.adminMemo, 500);
     let out;
     try {
-      out = statusTx.immediate(Number(req.params.id), status, memo);
+      out = statusTx(Number(req.params.id), status, memo);
     } catch (e) {
       if (!String(e.message).includes('TIME_SLOT_CONFLICT')) throw e;
       out = { conflicts: [] };

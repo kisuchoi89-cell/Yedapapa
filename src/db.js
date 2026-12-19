@@ -2,7 +2,7 @@
 
 const path = require('path');
 const fs = require('fs');
-const Database = require('better-sqlite3');
+const { DatabaseSync } = require('node:sqlite'); // Node 내장 SQLite: 별도 설치·빌드 불필요
 
 /**
  * SQLite 데이터베이스 초기화.
@@ -15,9 +15,8 @@ function openDatabase(dbPath) {
   const file = dbPath || process.env.DB_PATH || path.join(__dirname, '..', 'data', 'reservations.db');
   if (file !== ':memory:') fs.mkdirSync(path.dirname(file), { recursive: true });
 
-  const db = new Database(file);
-  db.pragma('journal_mode = WAL');
-  db.pragma('foreign_keys = ON');
+  const db = new DatabaseSync(file);
+  db.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000;');
 
   db.exec(`
     CREATE TABLE IF NOT EXISTS reservations (
@@ -83,4 +82,22 @@ function openDatabase(dbPath) {
   return db;
 }
 
-module.exports = { openDatabase };
+/**
+ * fn을 BEGIN IMMEDIATE 트랜잭션 안에서 실행하는 함수를 돌려준다.
+ * IMMEDIATE는 시작 시점에 쓰기 잠금을 잡아, 중복 검사와 삽입 사이에 다른 요청이 끼어들지 못하게 한다.
+ */
+function transaction(db, fn) {
+  return (...args) => {
+    db.exec('BEGIN IMMEDIATE');
+    try {
+      const result = fn(...args);
+      db.exec('COMMIT');
+      return result;
+    } catch (e) {
+      db.exec('ROLLBACK');
+      throw e;
+    }
+  };
+}
+
+module.exports = { openDatabase, transaction };

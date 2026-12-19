@@ -4,9 +4,9 @@
   "description": "MR2 미래창조홀 대강당 예약 및 방송실 지원 신청 시스템",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node --watch server.js",
-    "test": "node --test test/*.test.js"
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js"
   },
   "repository": {
     "type": "git",
@@ -18,11 +18,10 @@
   },
   "homepage": "https://github.com/kisuchoi89-cell/Yedapapa#readme",
   "dependencies": {
-    "better-sqlite3": "^13.0.3",
     "express": "^4.22.3"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.13"
   },
   "private": true
 }

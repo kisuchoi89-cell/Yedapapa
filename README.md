@@ -34,7 +34,14 @@ ADMIN_PASSWORD=원하는비밀번호 npm start    # http://localhost:3000
 npm test                                  # 중복 체크·검증 테스트
 ```
 
-Node.js 18 이상. 데이터는 `data/reservations.db`(SQLite)에 저장됩니다.
+Windows 명령 프롬프트(cmd)에서는 환경변수를 한 줄씩 설정합니다.
+
+```bat
+set ADMIN_PASSWORD=원하는비밀번호
+npm start
+```
+
+Node.js 22.13 이상(LTS 권장). Node에 내장된 SQLite를 사용하므로 별도 데이터베이스 설치나 빌드 도구(Python, Visual Studio)가 필요 없습니다. 데이터는 `data/reservations.db`(SQLite)에 저장됩니다.
 
 ## 환경변수
 
