@@ -28,6 +28,8 @@ MR2 미래창조홀 대강당 예약과 방송실 지원 신청을 위한 Node.j
 
 ## 실행
 
+**Windows에서 가장 쉬운 방법:** 폴더 안의 `START.bat`을 더블클릭하면 첫 실행 시 설치 후 서버를 켜고 브라우저를 엽니다.
+
 ```bash
 npm install
 ADMIN_PASSWORD=원하는비밀번호 npm start    # http://localhost:3000
