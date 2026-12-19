@@ -45,11 +45,19 @@ npm start
 
 Node.js 22.13 이상(LTS 권장). Node에 내장된 SQLite를 사용하므로 별도 데이터베이스 설치나 빌드 도구(Python, Visual Studio)가 필요 없습니다. 데이터는 `data/reservations.db`(SQLite)에 저장됩니다.
 
+## 인터넷 주소(URL)로 배포 (Render)
+
+저장소의 `render.yaml`이 배포 설정입니다. Render(https://render.com)에 GitHub 계정으로 가입한 뒤
+**New → Blueprint**에서 이 저장소와 브랜치를 고르고, `ADMIN_PASSWORD`만 입력하면 됩니다.
+완료되면 `https://mr2-reservation.onrender.com` 형태의 주소가 생깁니다.
+예약 데이터는 영구 디스크(`/var/data`)에 저장되므로 유료 Starter 플랜이 필요합니다. 무료 플랜은 재시작 때 데이터가 지워집니다.
+
 ## 환경변수
 
 | 변수 | 기본값 | 설명 |
 | --- | --- | --- |
 | `PORT` | 3000 | 서버 포트 |
+| `TZ` | (서버 기본값) | 시간대. 해외 서버에서는 `Asia/Seoul`로 설정 |
 | `ADMIN_PASSWORD` | admin1234 | 관리자 비밀번호 (**운영 시 반드시 변경**) |
 | `DB_PATH` | data/reservations.db | SQLite 파일 경로 |
 | `OPEN_HOUR` / `CLOSE_HOUR` | 8 / 22 | 운영 시간 |
